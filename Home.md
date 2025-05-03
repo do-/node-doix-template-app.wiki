@@ -73,7 +73,7 @@ The abovementioned `this` is always an instance of the [`Job`](https://github.co
 
 But where do these `Job`s come from? Well, from, [JobSource](https://github.com/do-/node-doix/wiki/JobSource)s. Normally, most of them are diverse protocol adapters receiving incoming messages, like `WebService` defined in a related, but still extra module: [`doix-http`](https://github.com/do-/node-doix-http). And our isolated demo features the unique purely internal source of requests covered next.
 
-# The Sample JobSource: The Schedule.
+# The Sample JobSource: The Schedule
 
 Consider [`Schedule`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Schedule.js): the class which source is put aside from application modules (as it represents infrastructure, not business logic). It inherits from [`Queue`](https://github.com/do-/node-doix/wiki/Queue): a special case of `JobSource` conceived as a base for implementing _*MQ_ analogs, like [`DbQueue`](https://github.com/do-/node-doix-db/wiki/DbQueue) — but this, too, is a bit another story.
 
@@ -81,8 +81,9 @@ Back to our limited demo: `Queue` is used here only as a `JobSource` capable to 
 * [fixed](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Schedule.js#L7) the `cron` option as `'* * * * * *'`
 * [set](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Schedule.js#L8) the `request` to `{type: 'app', action: 'tick'}`
 * [made](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Schedule.js#L16) the `peek ()` method always return `{}`, which means "non empty request with default content only";
-* [redefined](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Schedule.js#L20) the `onJobNext ()` method as a non-op to prevent our `JobSource` to call again `peek ()` after each job completed (the default `Queue` behavior, to process all data available).
+* [redefined](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Schedule.js#L20) the `onJobNext ()` method as a non-op to prevent our `JobSource` to call `peek ()` again after each job completed (the default `Queue` behavior, to process all data available).
 
+As a result, we have a sequence of `App.doTick ()`s, one per second — since our class is properly instantiated. Let's see when it happens.
 
+# The Registry of JobSources: The Application
 
- [`DbQueue`](https://github.com/do-/node-doix-db/wiki/DbQueue)
