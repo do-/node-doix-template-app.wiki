@@ -117,3 +117,12 @@ Now let's take a look on the main program file passed to the node.js runtime [`i
 ## Planning Shutdown
 
 Here we add some words about the procedure allegedly performing the necessary cleanup on application end. It's the [`exit ()`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js#L8) function [hooked](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js#L51) on termination signals. It waits for `App.doClose ()` and then disposes the `Logger`, which in turn leads to ending the process.
+
+## Multi Processor Mode
+
+Now it's time to highlight some lines of code that we omitted before: they relate to the [cluster](https://nodejs.org/docs/latest/api/cluster.html) module.
+
+Our sample configuration file has the following [line](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/conf/config.json.orig#L2) in it: 
+```js
+"workers": 0,
+```
