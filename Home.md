@@ -74,3 +74,5 @@ The abovementioned `this` is always an instance of the [`Job`](https://github.co
 But where do these `Job`s come from? Well, from, [JobSource](https://github.com/do-/node-doix/wiki/JobSource)s. Normally, most of them are diverse protocol adapters receiving incoming messages, like `WebService` defined in a related, but still extra module: [`doix-http`](https://github.com/do-/node-doix-http). And our isolated demo features the unique purely internal source of requests covered next.
 
 # The Sample JobSource: The Schedule.
+
+Consider [`Schedule`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Schedule.js): the class whitch source is put aside from application modules (as it represents infrastructure, not business logic). 
