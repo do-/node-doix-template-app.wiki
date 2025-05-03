@@ -98,6 +98,12 @@ And, in particular, `App.doTick ()` invokes `Message.doSend ()` by the means of 
 
 In general, each `JobSource` is attached to some [`Application`](https://github.com/do-/node-doix/wiki/Application) (receiving a reference as a mandatory constructor parameter). And every job created has access to the totality of the application's internals. Aside from `JobSource`s, there are configuration parameters, connection pools etc.
 
+## Job Launching Methods
+
+Our Application has two wrapper methods doing pretty the same thing: creating an new Job by the means of the `'default'` source and launching it: [process ()](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Application.js#L82) and [do ()](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Application.js#L76). This is not a code duplicate. These methods have fundamental differences, and both a necessary:
+* the synchronous `process ()` returns immediately, which allows process decoupling — it's used by `App.doTick ()` for invoking `Message.doSend ()`;
+* the asynchronous `do ()`, contrarily, waits for the job to be done and fails if there are problems — this is how application modules are used during startup / shutdown (see below).
+
 # How Application Boots
 
 Now let's take a look on the main program file passed to the node.js runtime [`index.js`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js) and note most important lines there:
