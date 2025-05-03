@@ -61,4 +61,4 @@ In general, application modules like these ones consist of methods implementing 
 
 We see that, [App.doTick](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/App.js#L29) uses fields from the magic `this` variable. This is the way for business methods to access the `doix` API: they all see `this` as a special object, a [`Job`](https://github.com/do-/node-doix/wiki/Job#public) instance, and use its properties and methods. 
 
-Namely, `this.request` is the same that is seen in the log above, it' like the PHP's [$_REQUEST](https://www.php.net/manual/en/reserved.variables.request.php).
+In particular, `this.request` is the same that is seen in the log above, it' like the PHP's [$_REQUEST](https://www.php.net/manual/en/reserved.variables.request.php).
