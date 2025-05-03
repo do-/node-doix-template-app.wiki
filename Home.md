@@ -59,3 +59,4 @@ In general, application modules like these ones consist of methods implementing 
 
 ## Execution Context
 
+We see that, [App.doTick](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/App.js#L29) uses fields from the magic `this` variable. This is the way for business methods to access the `doix` API: they all see `this` as a [`Job`](https://github.com/do-/node-doix/wiki/Job#public) instance and use its properties and methods.
