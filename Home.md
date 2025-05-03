@@ -49,4 +49,8 @@ The log is about method calls: start and stop events are shown here. Start lines
 
 Apparently, methods called are chosen based on some `request` properties: module names correspond to `type`, method names to `action` values. It really is, this is how [naming conventions](https://github.com/do-/node-doix/wiki/NamingConventions) work.
 
-In our example, those modules' sources are located in the [`lib/Content`](https://github.com/do-/node-doix-template-app/tree/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content) directory.
+In our example, those modules' sources are located in the [`lib/Content`](https://github.com/do-/node-doix-template-app/tree/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content) directory. Further down we'll see how it's configured, now let's just explore the modules mocking some business logic.
+
+The [`Message`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/Message.js) module contains a single method, `doSend`, that emulates some specific operation.
+
+In the [`App`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/App.js) module, we can find stubs for the application startup/shutdown procedures (note, they are are called first and last) and one more method, called `doTick`, indirectly calling the abovementioned `Message.doSend`, just to illustrate the use of some internals.
