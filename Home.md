@@ -75,9 +75,9 @@ But where do these `Job`s come from? Well, from, [JobSource](https://github.com/
 
 # The Sample JobSource: The Schedule.
 
-Consider [`Schedule`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Schedule.js): the class which source is put aside from application modules (as it represents infrastructure, not business logic). This class inherits from [`Queue`](https://github.com/do-/node-doix/wiki/Queue): a special case of `JobSource` conceived as the base for _*MQ_ analogs (like [`DbQueue`](https://github.com/do-/node-doix-db/wiki/DbQueue) — but this, too, is slightly another story).
+Consider [`Schedule`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Schedule.js): the class which source is put aside from application modules (as it represents infrastructure, not business logic). It inherits from [`Queue`](https://github.com/do-/node-doix/wiki/Queue): a special case of `JobSource` conceived as a base for implementing _*MQ_ analogs, like [`DbQueue`](https://github.com/do-/node-doix-db/wiki/DbQueue) — but this, too, is a bit another story.
 
-In our limited demo, `Queue` is used only as a `JobSource` with a [`croner`](https://www.npmjs.com/package/croner) instance built in. In our derived class we have:
+Back to our limited demo: `Queue` is used here only as a `JobSource` capable to use a built in [`croner`](https://www.npmjs.com/package/croner) instance. In our derived class we have:
 * [fixed](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Schedule.js#L7) the `cron` option as `'* * * * * *'`
 * [set](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Schedule.js#L8) the `request` to `{type: 'app', action: 'tick'}`
 * [made](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Schedule.js#L16) the `peek ()` method always return `{}`, which means "non empty request with default content only";
