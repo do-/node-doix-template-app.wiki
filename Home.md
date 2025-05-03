@@ -61,6 +61,8 @@ In general, application modules like these ones consist of asynchronous methods 
 
 We see that [App.doTick](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/App.js#L29) uses fields from the magic `this` variable. Each business method is called with `this` set to a  [special object](https://github.com/do-/node-doix/wiki/Job#public) which properties and methods represent the `doix` API.
 
-In particular, `this.request` is the same that is seen in the log above, it' like the PHP's [$_REQUEST](https://www.php.net/manual/en/reserved.variables.request.php).
+In particular, `this.request` is the same `"request"` that is seen in the log above, it' like the PHP's [$_REQUEST](https://www.php.net/manual/en/reserved.variables.request.php). Business methods receive incoming data via `this.request`, function parameters are never used.
 
-When working with databases, mail servers etc. external resources, the context normally contains corresponding additional fields like `this.db`, `this.main` and so on. Our trivial example doesn't show any.
+Another mandatory field is `this.logger` representing a [winston](https://github.com/winstonjs/winston) Logger instance. There is little need to use it directly however, because most meaningful events are logged automatically.
+
+Let's note here, too `this.app`: a reference to the hosting application object described below.
