@@ -87,3 +87,4 @@ As a result, we have a sequence of `App.doTick ()`s, one per second — since ou
 
 # The Registry of JobSources: The Application
 
+As we have seen above, the `App.doTick ()` method launches a child business operation: `Message.doSend`. It might do it directly, as a function call, but such option appears to be very inconvenient: no observability, no proper logging, tight coupling etc. It might use the `Schedule`'s (available as `this.src`) [`createJob ()`](https://github.com/do-/node-doix/wiki/JobSource#createjob-request---options--) method, but this would be wrong too: `Schedule` must create only scheduled jobs.
