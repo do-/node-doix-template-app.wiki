@@ -53,13 +53,13 @@ In our example, those modules' sources are located in the [`lib/Content`](https:
 
 The [`Message`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/Message.js) module contains a single method, `doSend`, that emulates some specific operation.
 
-In the [`App`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/App.js) module, we can find stubs for the application startup/shutdown procedures (note, they are are called first and last) and one more method, called `doTick`, indirectly calling the abovementioned `Message.doSend`, just to illustrate the use of some internals.
+In the [`App`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/App.js) module, we can find stubs for the application [startup](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/App.js#L5)/[shutdown](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/App.js#L15) procedures (check the log: they are are actually called first and last) and one more method, called `doTick`, indirectly invoking the abovementioned `Message.doSend`, just to illustrate the use of some internals.
 
-In general, application modules like these ones consist of asyncchronous methods implementing business logic, separated from transport protocols, file formats etc. as much as possible.
+In general, application modules like these ones consist of asynchronous methods implementing a pure business logic, separated from transport protocols, file formats etc. as much as possible.
 
 ## The Execution Context: the Key to the API
 
-We see that, [App.doTick](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/App.js#L29) uses fields from the magic `this` variable. This is the way for business methods to access the `doix` API: they all see `this` as a  [special object](https://github.com/do-/node-doix/wiki/Job#public), and use its properties and methods. 
+We see that [App.doTick](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/App.js#L29) uses fields from the magic `this` variable. Each business method is called with `this` set to a  [special object](https://github.com/do-/node-doix/wiki/Job#public) which properties and methods represent the `doix` API.
 
 In particular, `this.request` is the same that is seen in the log above, it' like the PHP's [$_REQUEST](https://www.php.net/manual/en/reserved.variables.request.php).
 
