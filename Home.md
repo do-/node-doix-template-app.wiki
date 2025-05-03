@@ -1,8 +1,8 @@
 This repository contains demo code representing a tiny application based on the [`doix`](https://github.com/do-/node-doix) framework.
 
-Although it does anything useful on its own, it can be easily extended with actual business logic.
+Although doing nothing useful, it can be easily extended to make some sense.
 
-This guide shows basic concepts, step by step.
+This guide shows basic concepts and ways to customize, step by step.
 
 # Setup
 
@@ -23,3 +23,5 @@ To run the demo, you will need:
 ## Run
 
 `node index.js /path/to/your/config.json`
+
+Now, you read logs, code and further explanations.
