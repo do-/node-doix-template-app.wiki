@@ -42,3 +42,7 @@ Then, press `Ctrl-C`. Your log must look like:
 ```
 
 Now, you are ready to read the code and further explanations.
+
+# Application Modules
+
+Apparently, the log is about some method calls: the start and stop events are shown for each of them. Their sources are located in the [`lib/Content`](https://github.com/do-/node-doix-template-app/tree/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content) directory.
