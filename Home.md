@@ -75,4 +75,8 @@ But where do these `Job`s come from? Well, from, [JobSource](https://github.com/
 
 # The Sample JobSource: The Schedule.
 
-Consider [`Schedule`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Schedule.js): the class whitch source is put aside from application modules (as it represents infrastructure, not business logic). 
+Consider [`Schedule`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Schedule.js): the class whitch source is put aside from application modules (as it represents infrastructure, not business logic). This class inherits from [`Queue`](https://github.com/do-/node-doix/wiki/Queue): a special case of `JobSource` conceived as the base for _*MQ_ analogs (like [`DbQueue`](https://github.com/do-/node-doix-db/wiki/DbQueue) — but this, too, is slightly another story).
+
+In our limited demo, `Queue` is used only as a `JobSource` with a [`croner`](https://www.npmjs.com/package/croner) option.
+
+ [`DbQueue`](https://github.com/do-/node-doix-db/wiki/DbQueue)
