@@ -55,10 +55,12 @@ The [`Message`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3
 
 In the [`App`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/App.js) module, we can find stubs for the application startup/shutdown procedures (note, they are are called first and last) and one more method, called `doTick`, indirectly calling the abovementioned `Message.doSend`, just to illustrate the use of some internals.
 
-In general, application modules like these ones consist of methods implementing business logic, separated from transport protocols, file formats etc. as much as possible.
+In general, application modules like these ones consist of asyncchronous methods implementing business logic, separated from transport protocols, file formats etc. as much as possible.
 
-## Execution Context
+## The Execution Context: the Key to the API
 
-We see that, [App.doTick](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/App.js#L29) uses fields from the magic `this` variable. This is the way for business methods to access the `doix` API: they all see `this` as a special object, a [`Job`](https://github.com/do-/node-doix/wiki/Job#public) instance, and use its properties and methods. 
+We see that, [App.doTick](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/App.js#L29) uses fields from the magic `this` variable. This is the way for business methods to access the `doix` API: they all see `this` as a  [special object](https://github.com/do-/node-doix/wiki/Job#public), and use its properties and methods. 
 
 In particular, `this.request` is the same that is seen in the log above, it' like the PHP's [$_REQUEST](https://www.php.net/manual/en/reserved.variables.request.php).
+
+When working with databases, mail servers etc. external resources, the context normally contains corresponding additional fields like `this.db`, `this.main` and so on. Our trivial example doesn't show any.
