@@ -91,5 +91,7 @@ As we have seen above, the `App.doTick ()` method launches a child business oper
 
 To avoid the mess, we have another [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource), dedicated to create nested jobs. More precisely:
 * there is an [`Application`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Application.js#L68) instance that hosts two job sources:
-** a `Schedule` instance named `schedule`;
-** a base `JobSource` instance named `default`.
+** a `Schedule` instance named `'schedule'`;
+** a base `JobSource` instance named `'default'`.
+
+And, in particular, `App.doTick ()` invokes `Message.doSend ()` by the means of the `'default'` source using it via `this.app`. In general, each `JobSource` is attached to some [`Application`](https://github.com/do-/node-doix/wiki/Application) (it's a mandatory constructor parameter). And every job created has access to the totality of the application's internals. Aside from `JobSource`s, it's configuration parameters, connection pools etc. 
