@@ -54,3 +54,8 @@ In our example, those modules' sources are located in the [`lib/Content`](https:
 The [`Message`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/Message.js) module contains a single method, `doSend`, that emulates some specific operation.
 
 In the [`App`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/App.js) module, we can find stubs for the application startup/shutdown procedures (note, they are are called first and last) and one more method, called `doTick`, indirectly calling the abovementioned `Message.doSend`, just to illustrate the use of some internals.
+
+In general, application modules like these ones consist of methods implementing business logic, separated from transport protocols, file formats etc. as much as possible.
+
+## Execution Context
+
