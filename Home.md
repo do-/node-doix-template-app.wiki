@@ -1,0 +1,1 @@
+This repository contains demo code representing a tiny application based on the [`doix`](https://github.com/do-/node-doix) framework.
