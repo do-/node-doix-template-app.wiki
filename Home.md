@@ -24,4 +24,21 @@ To run the demo, you will need:
 
 `node index.js /path/to/your/config.json`
 
-Now, you read logs, code and further explanations.
+Then, press `Ctrl-C`. Your log must look like:
+
+```
+2025-05-03 08:10:33.302 16396/def/b44a7380-bc0a-4030-8f0d-666231d4bab1 > App.doInit {"request":{"type":"app","action":"init"}}
+2025-05-03 08:10:33.303 16396/def/b44a7380-bc0a-4030-8f0d-666231d4bab1 < 3 ms
+2025-05-03 08:10:34.016 16396/sch/e2cce19c-77ff-4396-8b26-e73221256e60 > App.doTick {"request":{"type":"app","action":"tick"}}
+2025-05-03 08:10:34.017 16396/def/ddc72002-478b-43d2-bb42-5683e3917275 > Message.doSend {"request":{"type":"message","action":"send","id":"e2cce19c-77ff-4396-8b26-e73221256e60"}}
+2025-05-03 08:10:34.017 16396/sch/e2cce19c-77ff-4396-8b26-e73221256e60 < 3 ms
+2025-05-03 08:10:34.017 16396/def/ddc72002-478b-43d2-bb42-5683e3917275 < 1 ms
+2025-05-03 08:10:35.015 16396/sch/56fbc2a9-87e0-4913-b2f5-b1a2ff4e89eb > App.doTick {"request":{"type":"app","action":"tick"}}
+2025-05-03 08:10:35.017 16396/def/3bf7e3f7-0db1-493c-91cd-611790bb0862 > Message.doSend {"request":{"type":"message","action":"send","id":"56fbc2a9-87e0-4913-b2f5-b1a2ff4e89eb"}}
+2025-05-03 08:10:35.018 16396/sch/56fbc2a9-87e0-4913-b2f5-b1a2ff4e89eb < 5 ms
+2025-05-03 08:10:35.018 16396/def/3bf7e3f7-0db1-493c-91cd-611790bb0862 < 2 ms
+2025-05-03 08:10:35.918 16396/def/c6ee5bf3-751a-4f54-9a1f-e64ea7267c91 > App.doClose {"request":{"type":"app","action":"close"}}
+2025-05-03 08:10:35.919 16396/def/c6ee5bf3-751a-4f54-9a1f-e64ea7267c91 < 1 ms
+```
+
+Now, you are ready to read the code and further explanations.
