@@ -144,3 +144,9 @@ Having set the `workers` number to a positive value or deleted the line (which s
 2025-05-03 18:43:25.999 3060/def/077bcaa5-d561-46cc-a38c-978efecc0547 < 1 ms
 ```
 Now, `Message.doSend ()` are executed in worker processes, while the `Shedule` invoking `App.doTick ()` resides in the primary one. The decoupling works completely another way: [Application.invoke ()](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Application.js#L88) method (not [overridden](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Application.js#L70), unlike in single process mode), forwards the request object to a random available worker, and it [lets](https://github.com/do-/node-doix-template-app/blob/master/index.js#L62) its local Application process the data.
+
+# More on Logging Customization
+
+The [Logger](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Logger.js) initialization code may seem quite cumbersome, but in fact it mostly contains sample code better to have in hand: like the [path validation](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Logger.js#L18), for example.
+
+Let's note just one thing concerning `cluster`: the [transport](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Logger.js#L47) sending `winston`'s info objects as messages to the primary process. This works together with [that](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js#L25) line in `index.js` that routes those messages into the local, primary, Logger instance. As a result, all `winston`'s traffic will be recorded with a single file transport, which ensures consistency and proper rotation.
