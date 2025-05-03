@@ -87,4 +87,9 @@ As a result, we have a sequence of `App.doTick ()`s, one per second — since ou
 
 # The Registry of JobSources: The Application
 
-As we have seen above, the `App.doTick ()` method launches a child business operation: `Message.doSend`. It might do it directly, as a function call, but such option appears to be very inconvenient: no observability, no proper logging, tight coupling etc. It might use the `Schedule`'s (available as `this.src`) [`createJob ()`](https://github.com/do-/node-doix/wiki/JobSource#createjob-request---options--) method, but this would be wrong too: `Schedule` must create only scheduled jobs.
+As we have seen above, the `App.doTick ()` method launches a child business operation: `Message.doSend ()`. It might do it directly, as a function call, but such option appears to be very inconvenient: no observability, no proper logging, tight coupling etc. It might use the original `Schedule`'s (available as `this.src`) [`createJob ()`](https://github.com/do-/node-doix/wiki/JobSource#createjob-request---options--) method, but that would be wrong too: `Schedule` must create only scheduled jobs.
+
+To avoid the mess, we have another [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource), dedicated to create nested jobs. More precisely:
+* there is an [`Application`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Application.js#L68) instance that hosts two job sources:
+** a `Schedule` instance named `schedule`;
+** a base `JobSource` instance named `default`.
