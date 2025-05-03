@@ -96,4 +96,12 @@ To avoid the mess, we have another [`JobSource`](https://github.com/do-/node-doi
 
 And, in particular, `App.doTick ()` invokes `Message.doSend ()` by the means of the `'default'` source using it via `this.app`. This is why `App.doTick ()` log lines are marked with '/sch/', and `Message.doSend ()` ones with '/def/'.
 
-In general, each `JobSource` is attached to some [`Application`](https://github.com/do-/node-doix/wiki/Application) (receiving a reference as a mandatory constructor parameter). And every job created has access to the totality of the application's internals. Aside from `JobSource`s, there are configuration parameters, connection pools etc. 
+In general, each `JobSource` is attached to some [`Application`](https://github.com/do-/node-doix/wiki/Application) (receiving a reference as a mandatory constructor parameter). And every job created has access to the totality of the application's internals. Aside from `JobSource`s, there are configuration parameters, connection pools etc.
+
+# How Application Boots
+
+Now let's take a look on the main program file passed to the node.js runtime [`index.js`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js) and note some lines there:
+
+* the configuration is [loaded](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js#L4) (we might just `require` a JSON file, but it's always better to add some validation and isolate it in a module);
+* the logger instance is [created](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js#L5) (there may be more than just one Application, and the Logger is better shared, so it's separated too);
+* the Application is [instantiated](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js#L6);
