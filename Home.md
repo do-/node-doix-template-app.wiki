@@ -77,6 +77,12 @@ But where do these `Job`s come from? Well, from, [JobSource](https://github.com/
 
 Consider [`Schedule`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Schedule.js): the class whitch source is put aside from application modules (as it represents infrastructure, not business logic). This class inherits from [`Queue`](https://github.com/do-/node-doix/wiki/Queue): a special case of `JobSource` conceived as the base for _*MQ_ analogs (like [`DbQueue`](https://github.com/do-/node-doix-db/wiki/DbQueue) — but this, too, is slightly another story).
 
-In our limited demo, `Queue` is used only as a `JobSource` with a [`croner`](https://www.npmjs.com/package/croner) option.
+In our limited demo, `Queue` is used only as a `JobSource` with a [`croner`](https://www.npmjs.com/package/croner) instance built in. In our derived class we have:
+* [fixed](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Schedule.js#L7) the `cron` option as `'* * * * * *'`
+* [set](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Schedule.js#L8) the `request` to `{type: 'app', action: 'tick'}`
+* [made](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Schedule.js#L16) the `peek ()` method always return `{}`, which means "non empty request with default content only";
+* [redefined](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Schedule.js#L20) the `onJobNext ()` method as a non-op to prevent our `JobSource` to call again `peek ()` after each job completed (the default `Queue` behavior, to process all data available).
+
+
 
  [`DbQueue`](https://github.com/do-/node-doix-db/wiki/DbQueue)
