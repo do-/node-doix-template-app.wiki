@@ -100,10 +100,14 @@ In general, each `JobSource` is attached to some [`Application`](https://github.
 
 # How Application Boots
 
-Now let's take a look on the main program file passed to the node.js runtime [`index.js`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js) and note some lines there:
+Now let's take a look on the main program file passed to the node.js runtime [`index.js`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js) and note most important lines there:
 
 * the configuration is [loaded](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js#L4) (we might just `require` a JSON file, but it's always better to add some validation and isolate it in a module);
 * the logger instance is [created](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js#L5) (there may be more than just one Application, and the Logger is better shared, so it's separated too);
 * the Application is [instantiated](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js#L6);
 * `App.doInit ()` is [invoked](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js#L55) (this asynchronous step is conceived for things like updating a database in a single user mode);
 * `Schedule` is [launched](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js#L57) (this mostly emulates starting listening to incoming messages).
+
+## Planning Shutdown
+
+Here we add some words about the procedure allegedly performing the necessary cleanup on application end. It's the [`exit ()`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js#L8) function [hooked](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js#L51) on termination signals. It waits for `App.doClose ()` and then disposes the `Logger`, which in turn leads to ending the process.
