@@ -65,12 +65,12 @@ In particular, `this.request` is the same `"request"` that is seen in the log ab
 
 Another mandatory field is `this.logger` representing a [winston](https://github.com/winstonjs/winston) Logger instance. There is little need to use it directly however, because most meaningful events are logged automatically.
 
-Let's note here, too `this.app`: a reference to the hosting application object described below.
+Let's note here, too `this.app`: a reference to the hosting application object described some sections further down.
 
 # More on the Workflow
 
 The abovementioned `this` is always an instance of the [`Job`](https://github.com/do-/node-doix/wiki/Job) class implementing a single call lifecycle. Such instance is created for each individual call of a business method. The workflow is always the same, its [steps](https://github.com/do-/node-doix/wiki/Job#events) are fixed, what makes it fully observable. For example, each `Job` has a unique identifier (available as `this.id`, generated as UUIDv4 by default) which makes it easy to track down all related activity (at least, in logs).
 
-But where do these `Job`s come from? Well, from, [JobSource](https://github.com/do-/node-doix/wiki/JobSource)s. In the next section, we'll explore one of them.
+But where do these `Job`s come from? Well, from, [JobSource](https://github.com/do-/node-doix/wiki/JobSource)s. Normally, most of them are diverse protocol adapters receiving incoming messages, like `WebService` defined in a related, but still extra module: [`doix-http`](https://github.com/do-/node-doix-http). And our isolated demo features the unique purely internal source of requests covered next.
 
 # The Sample JobSource: The Schedule.
