@@ -105,3 +105,5 @@ Now let's take a look on the main program file passed to the node.js runtime [`i
 * the configuration is [loaded](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js#L4) (we might just `require` a JSON file, but it's always better to add some validation and isolate it in a module);
 * the logger instance is [created](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js#L5) (there may be more than just one Application, and the Logger is better shared, so it's separated too);
 * the Application is [instantiated](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js#L6);
+* `App.doInit ()` is [invoked](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js#L55) (this asynchronous step is conceived for things like updating a database in a single user mode);
+* `Schedule` is [launched](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js#L57) (this mostly emulates starting listening to incoming messages).
