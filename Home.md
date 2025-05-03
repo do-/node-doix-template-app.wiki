@@ -69,4 +69,6 @@ Let's note here, too `this.app`: a reference to the hosting application object d
 
 # More on the Workflow
 
-The abovementioned `this` is always an instance of the [`Job`](https://github.com/do-/node-doix/wiki/Job) class implementing a single call lifecycle. Such instance is created for each individual call of a business method. The workflow always the same, its [steps](https://github.com/do-/node-doix/wiki/Job#events) are fixed, what makes it fully observable. For example, each `Job` has a unique identifier (seen as `this.id`, generated as UUIDv4 by default) which makes it easy to track down all related activity.
+The abovementioned `this` is always an instance of the [`Job`](https://github.com/do-/node-doix/wiki/Job) class implementing a single call lifecycle. Such instance is created for each individual call of a business method. The workflow is always the same, its [steps](https://github.com/do-/node-doix/wiki/Job#events) are fixed, what makes it fully observable. For example, each `Job` has a unique identifier (available as `this.id`, generated as UUIDv4 by default) which makes it easy to track down all related activity (at least, in logs).
+
+But where those `Job`s come from? Well, from, [JobSource](https://github.com/do-/node-doix/wiki/JobSource)s. In the next section, we'll explore one of them.
