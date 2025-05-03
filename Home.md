@@ -127,3 +127,20 @@ Our sample configuration file has the following [line](https://github.com/do-/no
 "workers": 0,
 ```
 With `conf.workers === 0`, [`cluster.fork ()`](https://github.com/do-/node-doix-template-app/blob/master/index.js#L53) is [never called](https://github.com/do-/node-doix-template-app/blob/master/index.js#L53), so `cluster.isWorker` is always `false` and, in general, the program runs in the single process, single thread mode. When `App.doTick ()` invokes `Message.doSend ()`, decoupling works, but based on `setImmediate ()` fundamentally.
+
+Having set the `workers` number to a positive value or deleted the line (which sets the number based on `availableParallelism ()`) and rerun the program, we'll see slightly different logs:
+```
+2025-05-03 18:43:23.082 3060/def/96a2d3a0-d555-4c38-8d42-44cf05247389 > App.doInit {"request":{"type":"app","action":"init"}}
+2025-05-03 18:43:23.084 3060/def/96a2d3a0-d555-4c38-8d42-44cf05247389 < 4 ms
+2025-05-03 18:43:24.009 3060/sch/7308032a-c194-4395-9f7f-bdc734e8d202 > App.doTick {"request":{"type":"app","action":"tick"}}
+2025-05-03 18:43:24.011 3060/sch/7308032a-c194-4395-9f7f-bdc734e8d202 < 4 ms
+2025-05-03 18:43:24.018 3060/9392/def/f042c64f-2170-4865-b6e7-d7a8734302e4 > Message.doSend {"request":{"type":"message","action":"send","id":"7308032a-c194-4395-9f7f-bdc734e8d202"}}
+2025-05-03 18:43:24.018 3060/9392/def/f042c64f-2170-4865-b6e7-d7a8734302e4 < 5 ms
+2025-05-03 18:43:25.007 3060/sch/e2821c36-e4b7-480e-ac8b-990f0f5eeaf9 > App.doTick {"request":{"type":"app","action":"tick"}}
+2025-05-03 18:43:25.007 3060/sch/e2821c36-e4b7-480e-ac8b-990f0f5eeaf9 < 3 ms
+2025-05-03 18:43:25.011 3060/9392/def/ff153dfe-a35c-4741-8ef7-8bfac0381dc2 > Message.doSend {"request":{"type":"message","action":"send","id":"e2821c36-e4b7-480e-ac8b-990f0f5eeaf9"}}
+2025-05-03 18:43:25.011 3060/9392/def/ff153dfe-a35c-4741-8ef7-8bfac0381dc2 < 3 ms
+2025-05-03 18:43:25.998 3060/def/077bcaa5-d561-46cc-a38c-978efecc0547 > App.doClose {"request":{"type":"app","action":"close"}}
+2025-05-03 18:43:25.999 3060/def/077bcaa5-d561-46cc-a38c-978efecc0547 < 1 ms
+```
+Now, `Message.doSend ()` are executed in worker processes, while the `Shedule` invoking `App.doTick ()` resides in the primary one. The decoupling works completely another way: [Application.invoke ()](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Application.js#L88) method
