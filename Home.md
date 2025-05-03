@@ -150,3 +150,10 @@ Now, `Message.doSend ()` are executed in worker processes, while the `Shedule` i
 The [Logger](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Logger.js) initialization code may seem quite cumbersome, but in fact it mostly contains sample code better to have in hand: like the [path validation](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Logger.js#L18), for example.
 
 Let's note just one thing concerning `cluster`: the [transport](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Logger.js#L47) sending `winston`'s info objects as messages to the primary process. This works together with [that](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js#L25) line in `index.js` that routes those messages into the local, primary, Logger instance. As a result, all `winston`'s traffic will be recorded with a single file transport, which ensures consistency and proper rotation.
+
+And, finally, let's explain the meaning of [`Application.addJobSource ()`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Application.js#L56) method. It has nothing to do with the general workflow, it's only to do this:
+
+```js
+Object.defineProperty (jobSource, Tracker.LOGGING_ID, {value: `${prefix}/${name.substring (0, 3)}`, writable: false})
+```
+This line of code sets the [special property](https://github.com/do-/node-events-to-winston?tab=readme-ov-file#id-auto-discovery) used as an individual `JobSource` specific prefix in log messages (example: "3060/9392/def" for the "default" source running in PID=9392 forked from PID=3060).
