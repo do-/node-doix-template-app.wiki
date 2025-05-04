@@ -53,13 +53,13 @@ In our example, those modules' sources are located in the [`lib/Content`](https:
 
 The [`Message`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/Message.js) module contains a single method, `doSend`, that emulates some specific operation.
 
-In the [`App`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/App.js) module, we can find stubs for the application [startup](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/App.js#L5)/[shutdown](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/App.js#L15) procedures (check the log: they are are actually called first and last) and one more method, called `doTick`, indirectly invoking the abovementioned `Message.doSend`, just to illustrate the use of some internals.
+In the [`App`](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Content/App.js) module, we can find stubs for the application [startup](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Content/App.js#L5)/[shutdown](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Content/App.js#L15) procedures (check the log: they are are actually called first and last) and one more method, called `doTick`, indirectly invoking the abovementioned `Message.doSend`, just to illustrate the use of some internals.
 
 In general, application modules like these ones consist of asynchronous methods implementing a pure business logic, separated from transport protocols, file formats etc. as much as possible.
 
 ## The Execution Context: the Key to the API
 
-We see that [App.doTick](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Content/App.js#L29) uses fields from the magic `this` variable. Each business method is called with `this` set to a  [special object](https://github.com/do-/node-doix/wiki/Job#public) which properties and methods represent the `doix` API.
+We see that [App.doTick](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Content/App.js#L29) uses fields from the magic `this` variable. Each business method is called with `this` set to a  [special object](https://github.com/do-/node-doix/wiki/Job#public) which properties and methods represent the `doix` API.
 
 In particular, `this.request` is the same `"request"` that is seen in the log above, it' like the PHP's [$_REQUEST](https://www.php.net/manual/en/reserved.variables.request.php). Business methods receive incoming data via `this.request`, function parameters are never used.
 
@@ -90,21 +90,21 @@ As a result, we have a sequence of `App.doTick ()`s, one per second — since ou
 As we have seen above, the `App.doTick ()` method launches a child business operation: `Message.doSend ()`. It might do it directly, as a function call, but such option appears to be very inconvenient: no observability, no proper logging, tight coupling etc. It might use the original `Schedule`'s (available as `this.src`) [`createJob ()`](https://github.com/do-/node-doix/wiki/JobSource#createjob-request---options--) method, but that would be wrong too: `Schedule` must create only scheduled jobs.
 
 To avoid the mess, we have another [`JobSource`](https://github.com/do-/node-doix/wiki/JobSource), dedicated to create nested jobs. More precisely:
-* there is an [`Application`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Application.js#L68) instance that hosts two job sources:
-  * a `Schedule` instance named `'schedule'`;
-  * a base `JobSource` instance named `'default'`.
+* there is an [`Application`](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Application.js#L68) instance that hosts two job sources:
+  * a `Schedule` instance named `'sch'`;
+  * a base `JobSource` instance named `'def'`.
 
 And, in particular, `App.doTick ()` invokes `Message.doSend ()` by the means of the `'default'` source using it via `this.app`. This is why `App.doTick ()` log lines are marked with '/sch/', and `Message.doSend ()` ones with '/def/'.
 
 In general, each `JobSource` is attached to some [`Application`](https://github.com/do-/node-doix/wiki/Application) (receiving a reference as a mandatory constructor parameter). And every job created has access to the totality of the application's internals. 
 
 Aside from `JobSource`s, it contains global settings applied to each newly created `Job`, for instance:
-* the global [`conf`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Application.js#L16) — to be visible as `this.conf`;
-* the basic [error handler](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Application.js#L33) performing certain normalization (in case someone throws a non-Error etc.)
+* the global [`conf`](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Application.js#L18) — to be visible as `this.conf`;
+* the basic [error handler](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Application.js#L54) performing certain normalization (in case someone throws a non-Error etc.)
 
 ## Job Launching Methods
 
-Our Application has two wrapper methods doing pretty the same thing: creating an new Job by the means of the `'default'` source and launching it: [process ()](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Application.js#L82) and [do ()](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Application.js#L76). This is not a code duplicate. These methods have fundamental differences, and both a necessary:
+Our Application has two wrapper methods doing pretty the same thing: creating an new Job by the means of the `'default'` source and launching it: [process ()](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Application.js#L85) and [do ()](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Application.js#L91). This is not a code duplicate. These methods have fundamental differences, and both a necessary:
 * the synchronous `process ()` returns immediately, which allows process decoupling — it's used by `App.doTick ()` for invoking `Message.doSend ()`;
 * the asynchronous `do ()`, contrarily, waits for the job to be done and fails if there are problems — this is how application modules are used during startup / shutdown (see below).
 
@@ -147,17 +147,10 @@ Having set the `workers` number to a positive value or deleted the line (which s
 2025-05-03 18:43:25.998 3060/def/077bcaa5-d561-46cc-a38c-978efecc0547 > App.doClose {"request":{"type":"app","action":"close"}}
 2025-05-03 18:43:25.999 3060/def/077bcaa5-d561-46cc-a38c-978efecc0547 < 1 ms
 ```
-Now, `Message.doSend ()` are executed in worker processes, while the `Shedule` invoking `App.doTick ()` resides in the primary one. The decoupling works completely another way: [Application.invoke ()](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Application.js#L88) method (not [overridden](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Application.js#L70), unlike in single process mode), forwards the request object to a random available worker, and it [lets](https://github.com/do-/node-doix-template-app/blob/master/index.js#L62) its local Application process the data.
+Now, `Message.doSend ()` are executed in worker processes, while the `Shedule` invoking `App.doTick ()` resides in the primary one. The decoupling works completely another way...
 
 # More on Logging Customization
 
 The [Logger](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Logger.js) initialization code may seem quite cumbersome, but in fact it mostly contains sample code better to have in hand: like the [path validation](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Logger.js#L18), for example.
 
 Let's note just one thing concerning `cluster`: the [transport](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Logger.js#L47) sending `winston`'s info objects as messages to the primary process. This works together with [that](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/index.js#L25) line in `index.js` that routes those messages into the local, primary, Logger instance. As a result, all `winston`'s traffic will be recorded with a single file transport, which ensures consistency and proper rotation.
-
-And, finally, let's explain the meaning of [`Application.addJobSource ()`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/lib/Application.js#L56) method. It has nothing to do with the general workflow, it's only to do this:
-
-```js
-Object.defineProperty (jobSource, Tracker.LOGGING_ID, {value: `${prefix}/${name.substring (0, 3)}`, writable: false})
-```
-This line of code sets the [special property](https://github.com/do-/node-events-to-winston?tab=readme-ov-file#id-auto-discovery) used as an individual `JobSource` specific prefix in log messages (example: "3060/9392/def" for the "default" source running in PID=9392 forked from PID=3060).
