@@ -106,7 +106,7 @@ Aside from `JobSource`s, it contains global settings applied to each newly creat
 * the global [`conf`](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Application.js#L18) — to be visible as `this.conf`;
 * the basic [error handler](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Application.js#L54) performing certain normalization (in case someone throws a non-Error etc.)
 
-What looks like [`this.invoke`](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Content/App.js#L31) method is defined as another [global variable](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Application.js#L20) to be injected in each new `Job`, like `conf`. But being a function, it's callable as a method, just like it would be defined in the `Job` class.
+What looks like [`this.invoke`](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Content/App.js#L31) API method is in fact defined as another [global variable](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Application.js#L20) to be injected in each new `Job`, along with `conf`. But being a function, it's callable as a method, just like it would be defined in the `Job` class.
 
 ## Job Launching Methods
 
