@@ -157,7 +157,7 @@ Having set the `workers` number to a positive value or deleted the line (which s
 2025-05-04 18:25:54.899 12916/def/3343dac2-fb84-42eb-8847-33c88cb48b72 > App.doClose {"request":{"type":"app","action":"close"}}
 2025-05-04 18:25:54.899 12916/def/3343dac2-fb84-42eb-8847-33c88cb48b72 < 1 ms
 ```
-Now, `Message.doSend ()` are executed in worker processes, while the `Shedule` invoking `App.doTick ()` resides in the primary one. The decoupling works completely another way...
+Now, `Message.doSend ()` are executed in worker processes, while the `Shedule` invoking `App.doTick ()` resides in the primary one. The decoupling works completely another way. Instead of using the 'def' `JobSource` locally, the [redefined `invoke ()`](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Application.js#L26) sends the `request` object to a randomly selected worker process, and [its listener](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/index.js#L62) forwards the message to the local `Application`'s `process ()`.
 
 # More on Logging Customization
 
