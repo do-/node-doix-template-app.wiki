@@ -15,7 +15,7 @@ To run the demo, you will need:
 
 ## Installation
 
-* `git clone` the repository;
+* `git clone https://github.com/do-/node-doix-template-app.git`;
 * run `npm i` in this directory;
 * copy [`conf/config.json.orig`](https://github.com/do-/node-doix-template-app/blob/f5f7d0c8ef3e3fe91811ec2ed31a9e9366f37e82/conf/config.json.orig) somewhere (say, `/path/to/your/config.json`);
 * edit your local copy, set the `logs` property to an existing writeable directory path.
