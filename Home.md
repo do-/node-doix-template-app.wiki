@@ -27,18 +27,22 @@ To run the demo, you will need:
 Then, press `Ctrl-C`. Your log must look like:
 
 ```
-2025-05-03 08:10:33.302 16396/def/b44a7380-bc0a-4030-8f0d-666231d4bab1 > App.doInit {"request":{"type":"app","action":"init"}}
-2025-05-03 08:10:33.303 16396/def/b44a7380-bc0a-4030-8f0d-666231d4bab1 < 3 ms
-2025-05-03 08:10:34.016 16396/sch/e2cce19c-77ff-4396-8b26-e73221256e60 > App.doTick {"request":{"type":"app","action":"tick"}}
-2025-05-03 08:10:34.017 16396/def/ddc72002-478b-43d2-bb42-5683e3917275 > Message.doSend {"request":{"type":"message","action":"send","id":"e2cce19c-77ff-4396-8b26-e73221256e60"}}
-2025-05-03 08:10:34.017 16396/sch/e2cce19c-77ff-4396-8b26-e73221256e60 < 3 ms
-2025-05-03 08:10:34.017 16396/def/ddc72002-478b-43d2-bb42-5683e3917275 < 1 ms
-2025-05-03 08:10:35.015 16396/sch/56fbc2a9-87e0-4913-b2f5-b1a2ff4e89eb > App.doTick {"request":{"type":"app","action":"tick"}}
-2025-05-03 08:10:35.017 16396/def/3bf7e3f7-0db1-493c-91cd-611790bb0862 > Message.doSend {"request":{"type":"message","action":"send","id":"56fbc2a9-87e0-4913-b2f5-b1a2ff4e89eb"}}
-2025-05-03 08:10:35.018 16396/sch/56fbc2a9-87e0-4913-b2f5-b1a2ff4e89eb < 5 ms
-2025-05-03 08:10:35.018 16396/def/3bf7e3f7-0db1-493c-91cd-611790bb0862 < 2 ms
-2025-05-03 08:10:35.918 16396/def/c6ee5bf3-751a-4f54-9a1f-e64ea7267c91 > App.doClose {"request":{"type":"app","action":"close"}}
-2025-05-03 08:10:35.919 16396/def/c6ee5bf3-751a-4f54-9a1f-e64ea7267c91 < 1 ms
+2025-05-04 18:29:23.416 24112/def/e36e8968-4e1d-4bc7-9d61-e9c34575423a > App.doInit {"request":{"type":"app","action":"init"}}
+2025-05-04 18:29:23.418 24112/def/e36e8968-4e1d-4bc7-9d61-e9c34575423a < 4 ms
+2025-05-04 18:29:24.012 24112/sch/a470d45f-ab10-4332-9a08-39cd3bd564bf > App.doTick {"request":{"type":"app","action":"tick"}}
+2025-05-04 18:29:24.014 24112/sch/a470d45f-ab10-4332-9a08-39cd3bd564bf/80b72428-0d91-49cb-ab48-98d5fe6b57b8 > Message.doSend {"request":{"type":"message","action":"send","id":"a470d45f-ab10-4332-9a08-39cd3bd564bf"}}
+2025-05-04 18:29:24.014 24112/sch/a470d45f-ab10-4332-9a08-39cd3bd564bf < 5 ms
+2025-05-04 18:29:24.014 24112/sch/a470d45f-ab10-4332-9a08-39cd3bd564bf/80b72428-0d91-49cb-ab48-98d5fe6b57b8 < 1 ms
+2025-05-04 18:29:25.010 24112/sch/2a151ad1-c4d5-40b8-9f07-6d4a78663614 > App.doTick {"request":{"type":"app","action":"tick"}}
+2025-05-04 18:29:25.013 24112/sch/2a151ad1-c4d5-40b8-9f07-6d4a78663614/f2d35710-ddce-4f50-80e4-554676265782 > Message.doSend {"request":{"type":"message","action":"send","id":"2a151ad1-c4d5-40b8-9f07-6d4a78663614"}}
+2025-05-04 18:29:25.013 24112/sch/2a151ad1-c4d5-40b8-9f07-6d4a78663614 < 5 ms
+2025-05-04 18:29:25.013 24112/sch/2a151ad1-c4d5-40b8-9f07-6d4a78663614/f2d35710-ddce-4f50-80e4-554676265782 < 2 ms
+2025-05-04 18:29:26.010 24112/sch/da0297a3-3b4f-41f0-8b86-68ed5f4903f9 > App.doTick {"request":{"type":"app","action":"tick"}}
+2025-05-04 18:29:26.011 24112/sch/da0297a3-3b4f-41f0-8b86-68ed5f4903f9/4de52a5b-c874-4a6d-a6ae-269514cb5d98 > Message.doSend {"request":{"type":"message","action":"send","id":"da0297a3-3b4f-41f0-8b86-68ed5f4903f9"}}
+2025-05-04 18:29:26.011 24112/sch/da0297a3-3b4f-41f0-8b86-68ed5f4903f9 < 3 ms
+2025-05-04 18:29:26.011 24112/sch/da0297a3-3b4f-41f0-8b86-68ed5f4903f9/4de52a5b-c874-4a6d-a6ae-269514cb5d98 < 1 ms
+2025-05-04 18:29:26.269 24112/def/efaa3792-383f-4e30-9b1f-be8538f52713 > App.doClose {"request":{"type":"app","action":"close"}}
+2025-05-04 18:29:26.269 24112/def/efaa3792-383f-4e30-9b1f-be8538f52713 < 0 ms
 ```
 
 Now, you are ready to read the code and further explanations.
