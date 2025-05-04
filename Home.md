@@ -138,18 +138,22 @@ With `conf.workers === 0`, [`cluster.fork ()`](https://github.com/do-/node-doix-
 
 Having set the `workers` number to a positive value or deleted the line (which sets the number based on `availableParallelism ()`) and rerun the program, we'll see slightly different logs:
 ```
-2025-05-03 18:43:23.082 3060/def/96a2d3a0-d555-4c38-8d42-44cf05247389 > App.doInit {"request":{"type":"app","action":"init"}}
-2025-05-03 18:43:23.084 3060/def/96a2d3a0-d555-4c38-8d42-44cf05247389 < 4 ms
-2025-05-03 18:43:24.009 3060/sch/7308032a-c194-4395-9f7f-bdc734e8d202 > App.doTick {"request":{"type":"app","action":"tick"}}
-2025-05-03 18:43:24.011 3060/sch/7308032a-c194-4395-9f7f-bdc734e8d202 < 4 ms
-2025-05-03 18:43:24.018 3060/9392/def/f042c64f-2170-4865-b6e7-d7a8734302e4 > Message.doSend {"request":{"type":"message","action":"send","id":"7308032a-c194-4395-9f7f-bdc734e8d202"}}
-2025-05-03 18:43:24.018 3060/9392/def/f042c64f-2170-4865-b6e7-d7a8734302e4 < 5 ms
-2025-05-03 18:43:25.007 3060/sch/e2821c36-e4b7-480e-ac8b-990f0f5eeaf9 > App.doTick {"request":{"type":"app","action":"tick"}}
-2025-05-03 18:43:25.007 3060/sch/e2821c36-e4b7-480e-ac8b-990f0f5eeaf9 < 3 ms
-2025-05-03 18:43:25.011 3060/9392/def/ff153dfe-a35c-4741-8ef7-8bfac0381dc2 > Message.doSend {"request":{"type":"message","action":"send","id":"e2821c36-e4b7-480e-ac8b-990f0f5eeaf9"}}
-2025-05-03 18:43:25.011 3060/9392/def/ff153dfe-a35c-4741-8ef7-8bfac0381dc2 < 3 ms
-2025-05-03 18:43:25.998 3060/def/077bcaa5-d561-46cc-a38c-978efecc0547 > App.doClose {"request":{"type":"app","action":"close"}}
-2025-05-03 18:43:25.999 3060/def/077bcaa5-d561-46cc-a38c-978efecc0547 < 1 ms
+2025-05-04 18:25:51.658 12916/def/3fcc5002-7610-4c16-beef-305c6b9f0fe3 > App.doInit {"request":{"type":"app","action":"init"}}
+2025-05-04 18:25:51.660 12916/def/3fcc5002-7610-4c16-beef-305c6b9f0fe3 < 4 ms
+2025-05-04 18:25:52.012 12916/sch/8e9c1830-1d89-4630-8f66-f3fee34d34f6 > App.doTick {"request":{"type":"app","action":"tick"}}
+2025-05-04 18:25:52.013 12916/sch/8e9c1830-1d89-4630-8f66-f3fee34d34f6 < 4 ms
+2025-05-04 18:25:52.021 12916/12480/def/c25cbcf1-d87d-47e4-8943-291f5a86a519 > Message.doSend {"request":{"type":"message","action":"send","id":"8e9c1830-1d89-4630-8f66-f3fee34d34f6"}}
+2025-05-04 18:25:52.021 12916/12480/def/c25cbcf1-d87d-47e4-8943-291f5a86a519 < 6 ms
+2025-05-04 18:25:53.012 12916/sch/a9aff776-1f4b-49af-8578-11a4214ca181 > App.doTick {"request":{"type":"app","action":"tick"}}
+2025-05-04 18:25:53.012 12916/sch/a9aff776-1f4b-49af-8578-11a4214ca181 < 2 ms
+2025-05-04 18:25:53.021 12916/15496/def/822dbc1b-c840-4f30-b671-6d747293b44b > Message.doSend {"request":{"type":"message","action":"send","id":"a9aff776-1f4b-49af-8578-11a4214ca181"}}
+2025-05-04 18:25:53.021 12916/15496/def/822dbc1b-c840-4f30-b671-6d747293b44b < 5 ms
+2025-05-04 18:25:54.014 12916/sch/fbe6559d-e82a-4f45-aeef-403a48714105 > App.doTick {"request":{"type":"app","action":"tick"}}
+2025-05-04 18:25:54.015 12916/sch/fbe6559d-e82a-4f45-aeef-403a48714105 < 4 ms
+2025-05-04 18:25:54.017 12916/15496/def/12e22fdd-5259-4c2a-8fd1-1a7be8743033 > Message.doSend {"request":{"type":"message","action":"send","id":"fbe6559d-e82a-4f45-aeef-403a48714105"}}
+2025-05-04 18:25:54.018 12916/15496/def/12e22fdd-5259-4c2a-8fd1-1a7be8743033 < 2 ms
+2025-05-04 18:25:54.899 12916/def/3343dac2-fb84-42eb-8847-33c88cb48b72 > App.doClose {"request":{"type":"app","action":"close"}}
+2025-05-04 18:25:54.899 12916/def/3343dac2-fb84-42eb-8847-33c88cb48b72 < 1 ms
 ```
 Now, `Message.doSend ()` are executed in worker processes, while the `Shedule` invoking `App.doTick ()` resides in the primary one. The decoupling works completely another way...
 
