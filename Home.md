@@ -98,7 +98,7 @@ To avoid the mess, we have another [`JobSource`](https://github.com/do-/node-doi
   * a `Schedule` instance named `'sch'`;
   * a base `JobSource` instance named `'def'`.
 
-And, in particular, `App.doTick ()` invokes `Message.doSend ()` by the means of the `'default'` source using it via `this.app`. This is why `App.doTick ()` log lines are marked with '/sch/', and `Message.doSend ()` ones with '/def/'.
+And, in particular, `App.doTick ()` invokes `Message.doSend ()` by the means of the `'def'` source using it via `this.app`.
 
 In general, each `JobSource` is attached to some [`Application`](https://github.com/do-/node-doix/wiki/Application) (receiving a reference as a mandatory constructor parameter). And every job created has access to the totality of the application's internals. 
 
@@ -106,9 +106,11 @@ Aside from `JobSource`s, it contains global settings applied to each newly creat
 * the global [`conf`](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Application.js#L18) — to be visible as `this.conf`;
 * the basic [error handler](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Application.js#L54) performing certain normalization (in case someone throws a non-Error etc.)
 
+What looks like [`this.invoke`](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Content/App.js#L31) method is defined as another [global variable](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Application.js#L20) to be injected in each new `Job`, like `conf`. But being a function, it's callable as a method, just like it would be defined in the `Job` class.
+
 ## Job Launching Methods
 
-Our Application has two wrapper methods doing pretty the same thing: creating an new Job by the means of the `'default'` source and launching it: [process ()](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Application.js#L85) and [do ()](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Application.js#L91). This is not a code duplicate. These methods have fundamental differences, and both a necessary:
+Our Application has two wrapper methods doing pretty the same thing: creating an new Job by the means of the `'def'` source and launching it: [process ()](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Application.js#L85) and [do ()](https://github.com/do-/node-doix-template-app/blob/91360230fed7006c6dc06582419566b117364b68/lib/Application.js#L91). This is not a code duplicate. These methods have fundamental differences, and both a necessary:
 * the synchronous `process ()` returns immediately, which allows process decoupling — it's used by `App.doTick ()` for invoking `Message.doSend ()`;
 * the asynchronous `do ()`, contrarily, waits for the job to be done and fails if there are problems — this is how application modules are used during startup / shutdown (see below).
 
